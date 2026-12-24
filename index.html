@@ -382,7 +382,7 @@ document.addEventListener('click',function(e){var a=e.target.closest?e.target.cl
     "avail": "Open to collaboration",
     "name": "Alexander Kuleshov",
     "role": "Architect & urbanist,<br>founder of AI2ARCH",
-    "chLink": "Channel «Тёмно-синий» ↗",
+    "chLink": "Channel “Navy Blue” ↗",
     "remote": "Working remotely · RU/EN",
     "h1a": "Site analysis<br>for developers<br>and architects.",
     "h1b": "AI training for<br>design teams.",
@@ -433,6 +433,10 @@ document.addEventListener('click',function(e){var a=e.target.closest?e.target.cl
     }
     document.title = dict.title;
     document.documentElement.lang = lang;
+    var ph = document.querySelector('.hero-ph img');
+    if (ph) ph.alt = dict.name;
+    var nav = document.querySelector('nav.panel');
+    if (nav) nav.setAttribute('aria-label', lang === 'en' ? 'Sections' : 'Направления');
     var btns = document.querySelectorAll('.langswitch button');
     for (var j = 0; j < btns.length; j++) {
       btns[j].className = (btns[j].getAttribute('data-lang') === lang) ? 'active' : '';
